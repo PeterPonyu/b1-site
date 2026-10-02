@@ -26,7 +26,10 @@ export default function B1HomePage() {
 
       <section className="pose-box">
         <h2>Repository</h2>
-        <p>Site source lives on GitHub. Method code is not advertised as a public HTTPS 200.</p>
+        <p>
+          Site source lives on GitHub. The Code chip points to the scientific repository; the
+          Archive chip points to the current author-review version.
+        </p>
         <p>
           <a href={SITE.repo}>{SITE.repo}</a>
         </p>

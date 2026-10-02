@@ -18,8 +18,8 @@ export default function B1MethodsPage() {
         </ul>
       </section>
       <p>
-        Reproducibility: public method code is not published yet. Archive DOI is in the header when
-        the chip is enabled.
+        Reproducibility: the Code chip points to the scientific repository and the Archive chip to
+        the author-review version. Public access does not lift SCIENTIFIC_HOLD.
       </p>
       <p className="sr-only" data-page-id={METHODS.pageId} data-chrome={METHODS.sharedRunner}>
         {METHODS.pageId} {METHODS.sharedRunner}

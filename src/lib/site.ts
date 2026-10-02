@@ -7,7 +7,7 @@ export const SITE = {
   mark: 'RnP',
   title: "Protein–ligand cofolding confidence on Runs N' Poses",
   kicker: 'Pose ledger · Runs N’ Poses complexes',
-  lead: 'Public Pages leaf for a cofolding-confidence study. This site names the research object and the archive pointer; it does not host figures or numeric results.',
+  lead: 'Public Pages leaf for a cofolding-confidence study. The code and version archive are an author-review release under SCIENTIFIC_HOLD, not a journal submission or scientific clearance. This site does not host figures or numeric results.',
   physicalObject:
     "Deposited protein–ligand complexes: pose, pocket occupancy, and task type on Runs N' Poses.",
   primaryClaim:
@@ -31,8 +31,8 @@ export type BadgeConfig = {
 export const BADGES = {
   code: {
     label: 'Code',
-    enabled: false,
-    disabledReason: 'No anonymous public HTTPS 200 yet',
+    href: 'https://github.com/PeterPonyu/b1-cofolding-confidence',
+    enabled: true,
   } satisfies BadgeConfig,
   site: {
     label: 'Site',
@@ -41,7 +41,7 @@ export const BADGES = {
   } satisfies BadgeConfig,
   archive: {
     label: 'Archive',
-    href: 'https://doi.org/10.5281/zenodo.21870002',
+    href: 'https://doi.org/10.5281/zenodo.22712138',
     enabled: true,
   } satisfies BadgeConfig,
   articleDoi: {
