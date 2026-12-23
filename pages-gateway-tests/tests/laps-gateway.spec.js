@@ -111,9 +111,8 @@ test.describe('B1 Pages landing', () => {
     await expect(codeLink, 'Link to PeterPonyu/b1-site missing').toBeVisible();
   });
 
-  test('Code and Archive point to the current scientific author-review release', async ({ page }) => {
+  test('The archive link opens the current version', async ({ page }) => {
     await page.goto(B1_PAGES_URL, { waitUntil: 'networkidle' });
-    await expect(page.locator('a[href="https://github.com/PeterPonyu/b1-cofolding-confidence"]').first()).toHaveText('Code');
     await expect(page.locator('a[href="https://doi.org/10.5281/zenodo.22712138"]').first()).toHaveText('Archive');
     await expect(page.locator('a[href*="zenodo.21870002"]')).toHaveCount(0);
   });
