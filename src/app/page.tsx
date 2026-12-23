@@ -28,7 +28,7 @@ export default function B1HomePage() {
         <h2>Repository</h2>
         <p>
           Site source lives on GitHub. The Code chip points to the scientific repository; the
-          Archive chip points to the current author-review version.
+          Archive chip points to the Current version.
         </p>
         <p>
           <a href={SITE.repo}>{SITE.repo}</a>

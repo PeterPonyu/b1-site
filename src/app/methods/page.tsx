@@ -19,7 +19,7 @@ export default function B1MethodsPage() {
       </section>
       <p>
         Reproducibility: the Code chip points to the scientific repository and the Archive chip to
-        the author-review version. Public access does not lift SCIENTIFIC_HOLD.
+        the archived version.
       </p>
       <p className="sr-only" data-page-id={METHODS.pageId} data-chrome={METHODS.sharedRunner}>
         {METHODS.pageId} {METHODS.sharedRunner}
