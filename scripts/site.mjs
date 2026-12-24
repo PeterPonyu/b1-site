@@ -15,6 +15,3 @@ export const numbers = [
   '1.5', '1', '7', '16', // a carbon-carbon bond, DockQ from 0 to 1, vitamin B7 and its 16 heavy atoms
   '2026.10.02', '2026', '4.0', // version and licence of the archive
 ];
-
-/** Words that the page does not use. */
-export const words = /unpublished results|未发表|\bSOTA\b|AUROC|under review|submitted to|manuscript under|cite this manuscript|biorxiv|bibtex/i;

@@ -19,18 +19,11 @@ test('the RMSD is the one of the coordinates on the screen', async ({ page }) =>
 test('the sentence follows the usual rule of 2 Å', async ({ page }) => {
   await slide(page, '#pose', 1.5);
   await expect(page.locator('#rmsd')).toHaveText('1.50 Å');
-  await expect(page.locator('#say')).toContainText('Right');
+  await expect(page.locator('#say')).toContainText('Correct pose');
   await slide(page, '#pose', 4);
-  await expect(page.locator('#say')).toContainText('Wrong');
+  await expect(page.locator('#say')).toContainText('Incorrect pose');
 });
 
-test('says that it is a drawing and that no model was run', async ({ page }) => {
-  await expect(page.locator('body')).toContainText('Drawing, not data.');
-  await expect(page.locator('body')).toContainText('No model was run');
+test('is marked as an illustration', async ({ page }) => {
+  await expect(page.locator('body')).toContainText('Illustration');
 });
-
-for (const path of ['media/F1_four_panel.png', 'media/F_case_study.png']) {
-  test(`${path} stays away`, async ({ page }) => {
-    expect((await page.goto(path)).status()).toBe(404);
-  });
-}

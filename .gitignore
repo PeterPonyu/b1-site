@@ -30,11 +30,11 @@ agent-transcripts/
 .vercel/
 *.tsbuildinfo
 
-# Unpublished figure binaries are not served on Pages.
+# Figure files are not served on Pages.
 docs/media/
 public/media/
 
-# --- security-audit: secrets, agent state, clinical/bulk data ---
+# secrets, local state, bulk data
 secrets.env
 credentials.json
 *.pem
