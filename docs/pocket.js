@@ -120,8 +120,8 @@
   /* ---- the map: distance on one side, stated confidence on the other */
   const $ = (s) => document.querySelector(s), map = $('#map'), xs = $('#pose'), x2 = $('#pose2'), ys = $('#conf'), MAXR = 7.5;
   const words = () => {
-    const sure = conf >= 50, right = r <= LIMIT; if (r > TOP - .06) return `Turned round. The ligand fills the same pocket, but no atom is in its place. The model is ${sure ? 'sure of it' : 'not sure'}.`;
-    return `${right ? 'Right' : 'Wrong'} by the usual rule: the RMSD is ${right ? 'at most' : 'above'} 2\u00a0Å. The model is ${sure ? 'sure of it' : 'not sure'}.`;
+    const sure = conf >= 50, right = r <= LIMIT; if (r > TOP - .06) return `Inverted pose in the same pocket, ${sure ? 'high' : 'low'} confidence.`;
+    return `${right ? 'Correct' : 'Incorrect'} pose (RMSD ${right ? 'at most' : 'above'} 2\u00a0Å), ${sure ? 'high' : 'low'} confidence.`;
   };
   /* the distances of the single atoms on one axis, the RMSD as a line through them */
   const box = $('#strip'); function strip() {

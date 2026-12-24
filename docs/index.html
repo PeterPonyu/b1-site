@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Protein–ligand cofolding confidence on Runs N' Poses</title>
-<meta name="description" content="How far can the confidence of a cofolding model be trusted? Move a ligand out of its pocket and watch the RMSD. Page of an unpublished study.">
+<title>Confidence of protein–ligand cofolding models</title>
+<meta name="description" content="A study of confidence scores and pose accuracy of protein–ligand cofolding models on the benchmark Runs N' Poses, with an interactive pocket.">
 <link rel="canonical" href="https://peterponyu.github.io/b1-site/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://peterponyu.github.io/b1-site/">
-<meta property="og:title" content="The model says it is sure. Is the ligand in the right place?">
-<meta property="og:description" content="Protein–ligand cofolding confidence on Runs N' Poses. Move a ligand in its pocket and see what a right pose means.">
+<meta property="og:title" content="Confidence of protein–ligand cofolding models">
+<meta property="og:description" content="Stated confidence and ligand RMSD on the benchmark Runs N' Poses, with an interactive pocket.">
 <meta property="og:image" content="https://peterponyu.github.io/b1-site/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Section through a protein pocket with one ligand in two poses">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#06232a" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#06232a" media="(prefers-color-scheme: dark)">
@@ -25,20 +25,20 @@
   <div class="wrap">
     <header class="top">
       <a class="home" href="https://peterponyu.github.io/">Zeyu Fu</a>
-      <nav aria-label="Sections"><a href="#right">Right pose</a><a href="#sure">Confidence</a><a href="#study">The study</a><a href="#cite">Code and citation</a></nav>
+      <nav aria-label="Sections"><a href="#right">Pose accuracy</a><a href="#sure">Confidence</a><a href="#study">Study design</a><a href="#cite">Code and citation</a></nav>
       <button class="mode" data-theme-toggle aria-label="Light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
     </header>
     <div class="say">
-      <h1 id="h">The model says it is sure. Is the ligand in the right place?</h1>
-      <p>Cofolding models build a protein together with its ligand and state how confident they are. This study asks how far that confidence can be trusted, on the public benchmark Runs&nbsp;N'&nbsp;Poses. It is not published yet; the archive with the code is <a href="#cite">on&nbsp;Zenodo</a>.</p>
+      <h1 id="h">Confidence of protein–ligand cofolding models</h1>
+      <p>Cofolding models predict a protein together with its ligand and report a confidence. This study compares the confidence with the accuracy of the pose on the public benchmark Runs&nbsp;N'&nbsp;Poses.</p>
       <div class="map" id="map">
-        <label class="ly" for="conf">Confidence the model states. You set it here, no model does.</label>
+        <label class="ly" for="conf">Stated confidence</label>
         <div class="up"><input type="range" id="conf" min="0" max="100" step="1" value="84"></div>
-        <div class="field"><span class="a">Sure and right</span><span class="b">Sure but wrong</span><span class="c">Unsure but right</span><span class="d">Unsure and wrong</span><div class="dot"></div></div>
+        <div class="field"><span class="a">Confident, correct</span><span class="b">Confident, incorrect</span><span class="c">Uncertain, correct</span><span class="d">Uncertain, incorrect</span><div class="dot"></div></div>
         <div class="across"><input type="range" id="pose" min="0" max="7.24" step="0.01" value="3.1"><div class="ticks" aria-hidden="true"><i>0</i><i>2 Å</i><i>4</i><i>6</i></div></div>
-        <label class="lx" for="pose">RMSD, the distance from the deposited pose</label>
+        <label class="lx" for="pose">RMSD from the deposited pose</label>
       </div>
-      <div class="read"><b id="rmsd">3.10 Å</b><p id="say">Wrong by the usual rule: the RMSD is above 2 Å.</p></div>
+      <div class="read"><b id="rmsd">3.10 Å</b><p id="say">Incorrect pose: RMSD above 2 Å.</p></div>
       <p class="sr" id="live" aria-live="polite"></p>
     </div>
   </div>
@@ -46,54 +46,54 @@
 </section>
 
 <div class="wrap">
-<p class="cap"><b>Drawing, not data.</b> The pocket is invented, cut open so that one can look inside. The ligand is biotin, vitamin B7, in a computed shape. No model was run; the RMSD is computed from the coordinates on the screen.</p>
-<noscript><p class="cap">The drawing needs JavaScript. The text below does not.</p></noscript>
+<p class="cap">Illustration with a schematic pocket and biotin as the ligand. The RMSD is computed from the displayed coordinates; the confidence is set with the slider.</p>
+<noscript><p class="cap">The illustration needs JavaScript.</p></noscript>
 
 <section class="row" id="right">
   <div class="text">
-    <h2>What counts as the right pose</h2>
-    <p>The deposited pose is the one the experimenters published in the Protein Data Bank. To judge a prediction, the two proteins are laid on top of each other. Then one measures how far each atom of the ligand is from its place and takes the root mean square.</p>
+    <h2>Pose accuracy</h2>
+    <p>The reference is the pose deposited in the Protein Data Bank. After superposition of the two proteins, the RMSD is the root mean square distance of the ligand atoms from their reference positions.</p>
   </div>
   <div class="text">
     <svg class="formula" viewBox="0 0 250 76" role="img" aria-label="RMSD equals the square root of one n-th of the sum over all n ligand atoms of the squared distance d i"><text x="0" y="46">RMSD =</text><path d="M94 44l7-4 11 27 12-62h112"/><text x="136" y="33" class="s">1</text><path d="M130 41h22"/><text x="135" y="62" class="s">n</text><text x="164" y="51" class="big">Σ</text><text x="196" y="47" class="i">d</text><text x="210" y="55" class="x">i</text><text x="210" y="34" class="x">2</text></svg>
-    <p>By a common rule a pose is right if the RMSD is at most 2&nbsp;Å, a little more than the 1.5&nbsp;Å between two bonded carbon atoms. Atoms that are chemically the same, like the two oxygens of the acid group here, may change places.</p>
+    <p>A pose counts as correct if the RMSD is at most 2&nbsp;Å. Chemically equivalent atoms, such as the two oxygens of the acid group, are interchangeable.</p>
   </div>
   <figure class="strip">
-    <figcaption><label for="pose2">The 16 distances behind the number</label></figcaption>
+    <figcaption><label for="pose2">Distances of the 16 ligand atoms</label></figcaption>
     <div id="strip"></div>
     <input type="range" id="pose2" min="0" max="7.24" step="0.01" value="3.1">
-    <p>Each disc is one atom of the ligand in the picture above, in ångström from its place. The distances are squared, so a few atoms that are far off pull the RMSD above the average.</p>
+    <p>Each disc is one ligand atom, placed by its distance from the reference in ångström.</p>
   </figure>
 </section>
 
 <section class="row" id="sure">
-  <h2>What the confidence is</h2>
-  <p>Together with the coordinates, a cofolding model returns an estimate of its own error, for the atoms and for the contact between protein and ligand. It makes this estimate without knowing the deposited pose. Where “sure” begins, the dashed line of the map, is a choice.</p>
-  <p>Such a number is useful if it is high for right poses and low for wrong ones. The corner to worry about is the upper right one of the map, sure but wrong: without the deposited pose nobody sees that the model is in it.</p>
+  <h2>Model confidence</h2>
+  <p>With the coordinates, a cofolding model returns an estimate of its own error for the atoms and for the protein–ligand interface. The dashed line in the map marks an example threshold.</p>
+  <p>A useful confidence is high for correct poses and low for incorrect ones. The upper right field of the map holds confident but incorrect predictions.</p>
 </section>
 
 <section class="row" id="study">
   <div class="text">
-    <h2>What is studied</h2>
-    <p>Cofolding models are scored on deposited complexes of Runs&nbsp;N'&nbsp;Poses, a public benchmark of protein–ligand structures released after the training <span class="nb">cut-off</span> (<a href="https://doi.org/10.1038/s41594-026-01797-5">article on the benchmark</a>).</p>
-    <p>The study also looks at held-out cases in which the stated confidence and the pose disagree. Its figures and numbers will be in the article.</p>
+    <h2>Study design</h2>
+    <p>Cofolding models are evaluated on deposited complexes of Runs&nbsp;N'&nbsp;Poses, a public benchmark of protein–ligand structures released after the training <span class="nb">cut-off</span> (<a href="https://doi.org/10.1038/s41594-026-01797-5">article on the benchmark</a>).</p>
+    <p>The study also covers held-out cases in which confidence and pose accuracy disagree.</p>
   </div>
   <table>
-    <caption>Five questions, kept apart and not merged into one number</caption>
+    <caption>Evaluation criteria</caption>
     <tbody>
-      <tr><th scope="row">Is the ligand in its place?</th><td>RMSD of the ligand against the deposited pose</td></tr>
-      <tr><th scope="row">Is the interface right?</th><td>DockQ, a score from 0 to 1 that compares the contacts and the position with the deposited interface</td></tr>
-      <tr><th scope="row">How tightly does it bind?</th><td>Affinity, a task of its own</td></tr>
-      <tr><th scope="row">Has the model seen something like it?</th><td>Tanimoto similarity of the ligand to its analogs in the training data: the share of structural features two molecules have in common</td></tr>
-      <tr><th scope="row">Is the pocket occupied?</th><td>Looked at only for structures from after the training <span class="nb">cut-off</span></td></tr>
+      <tr><th scope="row">Ligand pose</th><td>RMSD from the deposited pose</td></tr>
+      <tr><th scope="row">Interface</th><td>DockQ, a score from 0 to 1 for contacts and position</td></tr>
+      <tr><th scope="row">Affinity</th><td>Evaluated as a separate task</td></tr>
+      <tr><th scope="row">Similarity to training data</th><td>Tanimoto similarity of the ligand to its analogues in the training data</td></tr>
+      <tr><th scope="row">Pocket occupancy</th><td>Structures released after the training <span class="nb">cut-off</span></td></tr>
     </tbody>
   </table>
 </section>
 
 <section class="row" id="cite">
   <h2>Code and citation</h2>
-  <p>Code and results are archived on Zenodo under <a href="https://doi.org/10.5281/zenodo.22712138">doi.org/10.5281/zenodo.22712138</a>, licence CC BY 4.0. The source of this page is on <a href="https://github.com/PeterPonyu/b1-site">GitHub</a>.</p>
-  <div><h3>To cite it, until the article is out</h3><p>Fu Z. Code and results, version 2026.10.02. Zenodo; 2026. doi:10.5281/zenodo.22712138. The record gives the full title.</p></div>
+  <p>Zenodo: <a href="https://doi.org/10.5281/zenodo.22712138">doi.org/10.5281/zenodo.22712138</a> (CC BY 4.0)</p>
+  <div><h3>Citation</h3><p>Fu Z. Code and results, version 2026.10.02. Zenodo; 2026. doi:10.5281/zenodo.22712138.</p></div>
 </section>
 </div>
 </main>
